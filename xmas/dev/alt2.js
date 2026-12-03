@@ -133,14 +133,10 @@
     /* 6b · Header zemini: ışık zinciri + yıldızlar + logo maskesi + kadife çam köşeleri (içeriğin arkasında) */
     .hdr-main-content-bc::before { content:'' !important; position:absolute !important; inset:0 !important; z-index:-1 !important; pointer-events:none !important;
       background:
-        ${U(lightsSVG)} 0 0 / ${HW}px ${LH}px no-repeat,
-        ${U(cableSVG)} 0 0 / ${LW}px ${LH}px repeat-x,
-        url("${A2}xmas2-cable-clusters.webp") ${-LW / 2}px 0 / ${LW * 2}px ${Math.round(LW * 2 * 56 / 920)}px repeat-x,
         ${U(starsSVG)} ${isMob ? 40 : 260}px 0 / ${SW}px ${SH}px repeat-x,
-        radial-gradient(${lmw}px ${lmh}px at ${lcx}px ${lcy}px, rgba(18,8,36,.92) 0%, rgba(18,8,36,.75) 45%, rgba(18,8,36,0) 100%),
-        url("${A2}xmas2-corner-l.webp") left -6px top -4px / auto ${CH}px no-repeat,
-        url("${A2}xmas2-corner-r.webp") right -6px top -4px / auto ${CH}px no-repeat !important; }`;
-    log.push(`✨ Header zemini: ${bulbs.length} ampul (butonların arkasındakiler çıkarıldı, sırayla yanıp söner) + kablo düğümlerinde dal/top/kozalak kümeleri, (${LW}px kare) + ${stars.length} yıldız/kare + logo maskesi + köşeler (${CH}px)`);
+        radial-gradient(${lmw}px ${lmh}px at ${lcx}px ${lcy}px, rgba(18,8,36,.92) 0%, rgba(18,8,36,.75) 45%, rgba(18,8,36,0) 100%) !important; }`;
+    // sadeleştirme: ışık zinciri, kablo, kablo üstü çam kümeleri ve köşe süsleri kaldırıldı (yıldızlar + logo maskesi kaldı)
+    log.push(`✨ Header zemini (sade): ${stars.length} yıldız/kare + logo maskesi`);
   }
 
   // ── 1+2) Slider köşe süsleri — sol ve sağ üst köşeye yaslanır
