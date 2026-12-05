@@ -129,7 +129,11 @@ function recolor(liveFile) {
     if (!/conic-gradient/.test(text) || !P.test(text)) return;
     const body = decls.filter((d) => P.test(d.value))
       .map((d) => `${d.prop}: ${swap(d.value).replace(/\s+/g, ' ').trim()} !important;`).join(' ');
-    const rule = `${n.selector.replace(/\s+/g, ' ')} { ${body} }`;
+    // :not(x2) hiçbir elemanı dışlamaz (x2 diye bir etiket yok) ama seçiciye bir etiket kadar öncelik ekler:
+    // kural, dosyanın neresinde olursa olsun kendi orijinalini ezer; daha özel kurallara yine yenilir.
+    const bump = (sel) => { const t = sel.replace(/\s+/g, ' ').trim(), m = t.match(/::?(?:before|after)$/);
+      return m ? `${t.slice(0, -m[0].length)}:not(x2)${m[0]}` : `${t}:not(x2)`; };
+    const rule = `${n.selectors.map(bump).join(', ')} { ${body} }`;
     out.push(media ? `@media ${media} { ${rule} }` : rule);
   });
   walk(root, null);
@@ -150,8 +154,9 @@ function buildCSS(key, A2, liveFile) {
   add(`/* ================================================================
    YILBAŞI 2027 — BAŞLANGIÇ (${isMob ? 'MOBİL' : 'WEB'})
    Kadife yılbaşı teması. Saf CSS; görseller jsDelivr üzerinden gelir.
-   Bu blok dosyanın EN SONUNDA durmalı (dönen border renkleri sıraya bağlı).
-   Temayı kaldırmak için BAŞLANGIÇ ile BİTİŞ arasını silmek yeterli.
+   Kullanım: custom.css'in İLK satırına @import ile bağlanır (önerilen)
+   ya da içeriği custom.css'e yapıştırılır. İki yolda da aynı çalışır.
+   Kaldırmak için @import satırını (ya da BAŞLANGIÇ ile BİTİŞ arasını) silmek yeterli.
    ================================================================ */`);
 
   // 1 · Animasyonlar
@@ -380,8 +385,9 @@ ${sel}:hover${ps} { transform: scaleY(1.18); }`);
   const rc = recolor(liveFile);
   add(`
 /* -- ${isMob ? 9 : 10} · Dönen border'lar: mor (#b576fa) yerine gold-şampanya (#f6e3b0) --
-   Dosyanın yukarısındaki ${rc.length} kuralın yalnızca renk içeren satırları burada yeniden yazılır (seçiciler aynı).
-   Tema kaldırılınca border'lar kendiliğinden eski mor rengine döner. */`);
+   custom.css'teki ${rc.length} kuralın yalnızca renk içeren satırları burada yeniden yazılır.
+   Seçiciler aynı; sondaki :not(x2) hiçbir elemanı dışlamaz, yalnızca bu kuralların orijinallerini
+   dosya sırasından bağımsız olarak ezmesini sağlar. Tema kaldırılınca border'lar eski mor rengine döner. */`);
   rc.forEach((r) => add(r));
 
   // 11 · Hareket azaltma

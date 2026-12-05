@@ -1,8 +1,9 @@
 /* ================================================================
    YILBAŞI 2027 — BAŞLANGIÇ (WEB)
    Kadife yılbaşı teması. Saf CSS; görseller jsDelivr üzerinden gelir.
-   Bu blok dosyanın EN SONUNDA durmalı (dönen border renkleri sıraya bağlı).
-   Temayı kaldırmak için BAŞLANGIÇ ile BİTİŞ arasını silmek yeterli.
+   Kullanım: custom.css'in İLK satırına @import ile bağlanır (önerilen)
+   ya da içeriği custom.css'e yapıştırılır. İki yolda da aynı çalışır.
+   Kaldırmak için @import satırını (ya da BAŞLANGIÇ ile BİTİŞ arasını) silmek yeterli.
    ================================================================ */
 
 /* -- 1 · Animasyonlar (peluş oyuncak hareketi: uzun bekleme, yumuşak zıplama, sönümlü sallanma) -- */
@@ -826,9 +827,10 @@ img.hdr-logo-bc {
 }
 
 /* -- 10 · Dönen border'lar: mor (#b576fa) yerine gold-şampanya (#f6e3b0) --
-   Dosyanın yukarısındaki 28 kuralın yalnızca renk içeren satırları burada yeniden yazılır (seçiciler aynı).
-   Tema kaldırılınca border'lar kendiliğinden eski mor rengine döner. */
-a.btn.a-color.bc-i-promotions-3 {
+   custom.css'teki 28 kuralın yalnızca renk içeren satırları burada yeniden yazılır.
+   Seçiciler aynı; sondaki :not(x2) hiçbir elemanı dışlamaz, yalnızca bu kuralların orijinallerini
+   dosya sırasından bağımsız olarak ezmesini sağlar. Tema kaldırılınca border'lar eski mor rengine döner. */
+a.btn.a-color.bc-i-promotions-3:not(x2) {
   background:
     linear-gradient(135deg, #2a1547 0%, #1a0d2e 100%) padding-box,
     conic-gradient(
@@ -846,10 +848,10 @@ a.btn.a-color.bc-i-promotions-3 {
       )
       border-box !important;
 }
-a.btn.a-color.header-icon-text[href*="page=deposit"],
-a.btn.a-color.bc-i-promotion3,
-a.btn.a-color.header-icon-text[href*="jokerbettv"],
-a.btn.a-color.bc-i-telegram {
+a.btn.a-color.header-icon-text[href*="page=deposit"]:not(x2),
+a.btn.a-color.bc-i-promotion3:not(x2),
+a.btn.a-color.header-icon-text[href*="jokerbettv"]:not(x2),
+a.btn.a-color.bc-i-telegram:not(x2) {
   background:
     linear-gradient(180deg, #1a1230 0%, #0e0820 100%) padding-box,
     conic-gradient(
@@ -862,7 +864,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.casinoWinnerWidgetItem {
+.casinoWinnerWidgetItem:not(x2) {
   background:
     linear-gradient(179deg, #43265c 0%, #1c0c2f 50%, #2b163f 100%) padding-box,
     conic-gradient(
@@ -875,7 +877,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.promotion-horizontal-sl-list-bc .horizontal-sl-item-bc {
+.promotion-horizontal-sl-list-bc .horizontal-sl-item-bc:not(x2) {
   background:
     linear-gradient(180deg, #2a1547 0%, #1a0d2e 100%) padding-box,
     conic-gradient(
@@ -888,7 +890,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.promotion-horizontal-sl-list-bc .horizontal-sl-item-bc:hover {
+.promotion-horizontal-sl-list-bc .horizontal-sl-item-bc:hover:not(x2) {
   background:
     linear-gradient(180deg, #3a1f5c 0%, #221140 100%) padding-box,
     conic-gradient(
@@ -901,7 +903,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.promotion-horizontal-sl-list-bc .horizontal-sl-item-bc.active {
+.promotion-horizontal-sl-list-bc .horizontal-sl-item-bc.active:not(x2) {
   background:
     linear-gradient(180deg, #3a1f5c 0%, #221140 100%) padding-box,
     conic-gradient(from var(--bonusTab-rot, 0deg), #f6e3b0 0deg, #d4a3ff 90deg, #fde68a 180deg, #fbbf24 270deg, #f6e3b0 360deg) border-box !important;
@@ -909,7 +911,7 @@ a.btn.a-color.bc-i-telegram {
     0 4px 20px rgba(246, 227, 176, 0.4),
     0 0 0 1px rgba(251, 191, 36, 0.3) !important;
 }
-[class*="is-web"] :is(.asideMenuOpen, .asideMenuCompact) > .asideMenuNavItem.asideMenuNavItem {
+[class*="is-web"] :is(.asideMenuOpen, .asideMenuCompact) > .asideMenuNavItem.asideMenuNavItem:not(x2) {
   background:
     linear-gradient(180deg, #1a1230 0%, #0e0820 100%) padding-box,
     conic-gradient(
@@ -922,7 +924,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.asideMenuOpen .asideSubMenu .asideMenuNavItem.asideMenuNavItem {
+.asideMenuOpen .asideSubMenu .asideMenuNavItem.asideMenuNavItem:not(x2) {
   background:
     linear-gradient(180deg, #1a1230 0%, #0e0820 100%) padding-box,
     conic-gradient(
@@ -935,12 +937,12 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.footerInfoPage .content p:has(> strong:only-child) {
+.footerInfoPage .content p:has(> strong:only-child):not(x2) {
   background:
     linear-gradient(135deg, #2a1547 0%, #1a0d2e 100%) padding-box,
     conic-gradient(from var(--limits-rot, 0deg) at 50% -200%, #f6e3b0 0deg, #d4a3ff 90deg, #fde68a 180deg, #fbbf24 270deg, #f6e3b0 360deg) border-box !important;
 }
-.footerInfoPage .content p:has(> strong:only-child) {
+.footerInfoPage .content p:has(> strong:only-child):not(x2) {
   background:
     linear-gradient(180deg, #1a1230 0%, #0e0820 100%) padding-box,
     conic-gradient(
@@ -953,7 +955,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.footerInfoPage .content p:has(br) {
+.footerInfoPage .content p:has(br):not(x2) {
   background:
     linear-gradient(180deg, #1a1230 0%, #0e0820 100%) padding-box,
     conic-gradient(
@@ -966,7 +968,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.featuredGameItem {
+.featuredGameItem:not(x2) {
   background:
     linear-gradient(179deg, rgb(47, 27, 64) 0%, rgb(20, 11, 36) 100%) padding-box,
     conic-gradient(
@@ -979,7 +981,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.slider-bc .sdr-item-bc {
+.slider-bc .sdr-item-bc:not(x2) {
   border-image: conic-gradient(
       from var(--slider-rot),
       rgba(246, 227, 176, 0.85) 0deg,
@@ -990,7 +992,7 @@ a.btn.a-color.bc-i-telegram {
     )
     1 !important;
 }
-.sidebar-content .sidebar-item .sidebar-image::after {
+.sidebar-content .sidebar-item .sidebar-image:not(x2)::after {
   background: conic-gradient(
     rgba(246, 227, 176, 0.85) 0deg,
     #f6e3b0 90deg,
@@ -999,7 +1001,7 @@ a.btn.a-color.bc-i-telegram {
     rgba(246, 227, 176, 0.85) 360deg
   ) !important;
 }
-.jackpotWidgetWrapper {
+.jackpotWidgetWrapper:not(x2) {
   background:
     linear-gradient(179deg, rgb(47, 27, 64) 0%, rgb(20, 11, 36) 100%) padding-box,
     conic-gradient(
@@ -1012,7 +1014,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.tournamentsWidgetItem {
+.tournamentsWidgetItem:not(x2) {
   background:
     linear-gradient(179deg, rgb(47, 27, 64) 0%, rgb(20, 11, 36) 100%) padding-box,
     conic-gradient(
@@ -1025,7 +1027,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.tournamentsWidgetButtons .ds-btn-variant--transparent {
+.tournamentsWidgetButtons .ds-btn-variant--transparent:not(x2) {
   background:
     linear-gradient(179deg, #43265c 0%, #1c0c2f 50%, #2b163f 100%) padding-box,
     conic-gradient(
@@ -1038,15 +1040,15 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.promotionsListEl-bc::after {
+.promotionsListEl-bc:not(x2)::after {
   background: conic-gradient(from var(--promo-rot), #f6e3b0 0deg, #fbbf24 180deg, #f6e3b0 360deg) border-box !important;
 }
-.popup-inner-bc {
+.popup-inner-bc:not(x2) {
   background:
     linear-gradient(150deg, #160829 0%, #0a0a1c 50%, #1d0e30 100%) padding-box,
     conic-gradient(from var(--joker-modal-angle), #f6e3b0 0deg, #9232c5 90deg, #fbbf24 180deg, rgba(251, 191, 36, 0.85) 270deg, #f6e3b0 360deg) border-box !important;
 }
-.u-i-profile-page-bc .u-i-p-amounts-bc .u-i-p-a-content-bc {
+.u-i-profile-page-bc .u-i-p-amounts-bc .u-i-p-a-content-bc:not(x2) {
   background:
     linear-gradient(179deg, #2f1b40 0%, #140b24 100%) padding-box,
     conic-gradient(
@@ -1059,7 +1061,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.u-i-profile-page-bc .u-i-p-amounts-bc.withdrawable .u-i-p-a-content-bc {
+.u-i-profile-page-bc .u-i-p-amounts-bc.withdrawable .u-i-p-a-content-bc:not(x2) {
   background:
     linear-gradient(135deg, #2a1547 0%, #15803d 60%, #16a34a 100%) padding-box,
     conic-gradient(
@@ -1072,7 +1074,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.u-i-profile-page-bc .u-i-p-amounts-bc.bonuses .u-i-p-a-content-bc {
+.u-i-profile-page-bc .u-i-p-amounts-bc.bonuses .u-i-p-a-content-bc:not(x2) {
   background:
     linear-gradient(135deg, #7639f9 0%, #ff8800 100%) padding-box,
     conic-gradient(
@@ -1085,7 +1087,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.u-i-profile-page-bc .u-i-p-a-loyaltyPoint-bc {
+.u-i-profile-page-bc .u-i-p-a-loyaltyPoint-bc:not(x2) {
   background:
     linear-gradient(179deg, #2f1b40 0%, #140b24 100%) padding-box,
     conic-gradient(
@@ -1098,7 +1100,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.u-i-profile-page-bc .user-profile-nav-header {
+.u-i-profile-page-bc .user-profile-nav-header:not(x2) {
   background:
     linear-gradient(180deg, #2a1840 0%, #160b28 100%) padding-box,
     conic-gradient(
@@ -1111,7 +1113,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.casino-popup-content > p {
+.casino-popup-content > p:not(x2) {
   background:
     linear-gradient(179deg, #1b0c37 0%, #140b24 50%, #2f1b40 100%) padding-box,
     conic-gradient(
@@ -1124,7 +1126,7 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-.casino-popup-button-block .btn.a-color {
+.casino-popup-button-block .btn.a-color:not(x2) {
   background:
     linear-gradient(90deg, #260d31, #3e2054, #260d31) padding-box,
     conic-gradient(
@@ -1137,10 +1139,10 @@ a.btn.a-color.bc-i-telegram {
       )
       border-box !important;
 }
-div.whole-window.window--animated::after {
+div.whole-window.window--animated:not(x2)::after {
   background: conic-gradient(from var(--chat-rot), #f6e3b0, #fbbf24, #f6e3b0) border-box !important;
 }
-.casinoRandomGameWidget__card {
+.casinoRandomGameWidget__card:not(x2) {
   background:
     linear-gradient(179deg, rgb(47, 27, 64) 0%, rgb(20, 11, 36) 100%) padding-box,
     conic-gradient(

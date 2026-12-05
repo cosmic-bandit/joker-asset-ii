@@ -1,8 +1,9 @@
 /* ================================================================
    YILBAŞI 2027 — BAŞLANGIÇ (MOBİL)
    Kadife yılbaşı teması. Saf CSS; görseller jsDelivr üzerinden gelir.
-   Bu blok dosyanın EN SONUNDA durmalı (dönen border renkleri sıraya bağlı).
-   Temayı kaldırmak için BAŞLANGIÇ ile BİTİŞ arasını silmek yeterli.
+   Kullanım: custom.css'in İLK satırına @import ile bağlanır (önerilen)
+   ya da içeriği custom.css'e yapıştırılır. İki yolda da aynı çalışır.
+   Kaldırmak için @import satırını (ya da BAŞLANGIÇ ile BİTİŞ arasını) silmek yeterli.
    ================================================================ */
 
 /* -- 1 · Animasyonlar (peluş oyuncak hareketi: uzun bekleme, yumuşak zıplama, sönümlü sallanma) -- */
@@ -684,9 +685,10 @@ img.hdr-logo-bc {
 }
 
 /* -- 9 · Dönen border'lar: mor (#b576fa) yerine gold-şampanya (#f6e3b0) --
-   Dosyanın yukarısındaki 11 kuralın yalnızca renk içeren satırları burada yeniden yazılır (seçiciler aynı).
-   Tema kaldırılınca border'lar kendiliğinden eski mor rengine döner. */
-a.btn.a-color.bc-i-promotions-3 {
+   custom.css'teki 11 kuralın yalnızca renk içeren satırları burada yeniden yazılır.
+   Seçiciler aynı; sondaki :not(x2) hiçbir elemanı dışlamaz, yalnızca bu kuralların orijinallerini
+   dosya sırasından bağımsız olarak ezmesini sağlar. Tema kaldırılınca border'lar eski mor rengine döner. */
+a.btn.a-color.bc-i-promotions-3:not(x2) {
   background:
     linear-gradient(135deg, #2a1547 0%, #1a0d2e 100%) padding-box,
     conic-gradient(
@@ -704,7 +706,7 @@ a.btn.a-color.bc-i-promotions-3 {
       )
       border-box !important;
 }
-.header-bc .hdr-additional-info > .hdr-user-bc > a.user-nav-icon {
+.header-bc .hdr-additional-info > .hdr-user-bc > a.user-nav-icon:not(x2) {
   background:
     linear-gradient(180deg, #1a1230 0%, #0e0820 100%) padding-box,
     conic-gradient(
@@ -717,8 +719,8 @@ a.btn.a-color.bc-i-promotions-3 {
       )
       border-box !important;
 }
-.layout-content-holder-bc .hm-row-bc:nth-child(1) .sdr-item-holder-bc,
-.layout-content-holder-bc .hm-row-bc:nth-child(2) .sdr-item-holder-bc {
+.layout-content-holder-bc .hm-row-bc:nth-child(1) .sdr-item-holder-bc:not(x2),
+.layout-content-holder-bc .hm-row-bc:nth-child(2) .sdr-item-holder-bc:not(x2) {
   background:
     linear-gradient(rgb(26, 18, 48) 0%, rgb(14, 8, 32) 100%) padding-box,
     conic-gradient(
@@ -731,12 +733,12 @@ a.btn.a-color.bc-i-promotions-3 {
       )
       border-box !important;
 }
-.popup-inner-bc:has(.entrance-popup-bc) {
+.popup-inner-bc:has(.entrance-popup-bc):not(x2) {
   background:
     linear-gradient(150deg, #160829 0%, #0a0a1c 50%, #1d0e30 100%) padding-box,
     conic-gradient(from var(--joker-modal-angle), #f6e3b0 0deg, #9232c5 90deg, #fbbf24 180deg, rgba(251, 191, 36, 0.85) 270deg, #f6e3b0 360deg) border-box !important;
 }
-.featuredGameItem {
+.featuredGameItem:not(x2) {
   background:
     linear-gradient(179deg, rgb(47, 27, 64) 0%, rgb(20, 11, 36) 100%) padding-box,
     conic-gradient(
@@ -749,7 +751,7 @@ a.btn.a-color.bc-i-promotions-3 {
       )
       border-box !important;
 }
-.popup-inner-bc {
+.popup-inner-bc:not(x2) {
   background:
     linear-gradient(140deg, #060606 0%, #000000 50%, #2b1237 75%, #000000 100%) padding-box,
     conic-gradient(
@@ -762,7 +764,7 @@ a.btn.a-color.bc-i-promotions-3 {
       )
       border-box !important;
 }
-.casino-popup-content > p {
+.casino-popup-content > p:not(x2) {
   background:
     linear-gradient(179deg, #1b0c37 0%, #140b24 50%, #2f1b40 100%) padding-box,
     conic-gradient(
@@ -775,7 +777,7 @@ a.btn.a-color.bc-i-promotions-3 {
       )
       border-box !important;
 }
-.casino-popup-button-block .btn.a-color {
+.casino-popup-button-block .btn.a-color:not(x2) {
   background:
     linear-gradient(135deg, #7639f9 0%, #ff8800 100%) padding-box,
     conic-gradient(
@@ -788,7 +790,7 @@ a.btn.a-color.bc-i-promotions-3 {
       )
       border-box !important;
 }
-.header-bc.header-bc .hdr-additional-info > .hdr-user-bc > a.user-nav-icon[href*="/slots/126/" i] {
+.header-bc.header-bc .hdr-additional-info > .hdr-user-bc > a.user-nav-icon[href*="/slots/126/" i]:not(x2) {
   background:
     url("https://cdn.jsdelivr.net/gh/cosmic-bandit/joker-asset@8c77530eed41/joker-halloween-325x104.webp") center / contain no-repeat content-box,
     linear-gradient(180deg, #1a1230 0%, #0e0820 100%) padding-box,
@@ -802,7 +804,7 @@ a.btn.a-color.bc-i-promotions-3 {
       )
       border-box !important;
 }
-.header-bc .hdr-additional-info > .hdr-user-bc > a.user-nav-icon {
+.header-bc .hdr-additional-info > .hdr-user-bc > a.user-nav-icon:not(x2) {
   background:
     linear-gradient(180deg, #5a2a92 0%, #3d1868 100%) padding-box,
     conic-gradient(
@@ -815,7 +817,7 @@ a.btn.a-color.bc-i-promotions-3 {
       )
       border-box !important;
 }
-.header-bc.header-bc .hdr-additional-info > .hdr-user-bc > a.user-nav-icon[href*="/slots/126/" i] {
+.header-bc.header-bc .hdr-additional-info > .hdr-user-bc > a.user-nav-icon[href*="/slots/126/" i]:not(x2) {
   background:
     url("https://cdn.jsdelivr.net/gh/cosmic-bandit/joker-asset@8c77530eed41/joker-halloween-325x104.webp") center / contain no-repeat content-box,
     linear-gradient(180deg, #5a2a92 0%, #3d1868 100%) padding-box,
