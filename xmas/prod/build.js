@@ -65,11 +65,10 @@ function hatsSVG(p) {
       <filter id='d' x='-30%' y='-300%' width='160%' height='700%'><feGaussianBlur stdDeviation='1.6'/></filter>
       <linearGradient id='led' x1='0' x2='1'><stop offset='0' stop-color='#ffe7a8' stop-opacity='0'/><stop offset='.15' stop-color='#fff6dc'/><stop offset='.85' stop-color='#fff6dc'/><stop offset='1' stop-color='#ffe7a8' stop-opacity='0'/></linearGradient>
     </defs>
-    <style>.a,.b{animation:hb 2.4s ease-in-out infinite}.b{animation-delay:-1.2s}@keyframes hb{0%,100%{opacity:1}50%{opacity:.3}}</style>
-    ${[0, GW, TW].map((x, i) => { const ph = i === 1 ? 'b' : 'a', X = (x - HWd / 2).toFixed(1), Y = (brimY - HHt).toFixed(1);
-      return `<image class='${ph}' filter='url(#h)' href='${HAT}' xlink:href='${HAT}' x='${X}' y='${Y}' width='${HWd}' height='${HHt}'/>
+    ${[0, GW, TW].map((x, i) => { const X = (x - HWd / 2).toFixed(1), Y = (brimY - HHt).toFixed(1);
+      return `<image filter='url(#h)' href='${HAT}' xlink:href='${HAT}' x='${X}' y='${Y}' width='${HWd}' height='${HHt}'/>
       <image href='${HAT}' xlink:href='${HAT}' x='${X}' y='${Y}' width='${HWd}' height='${HHt}'/>
-      <g class='${ph}'><rect x='${bx(x)}' y='${(brimY - 0.6).toFixed(1)}' width='${bw.toFixed(1)}' height='3' rx='1.5' fill='#ffd98a' opacity='.75' filter='url(#d)'/>
+      <g><rect x='${bx(x)}' y='${(brimY - 0.6).toFixed(1)}' width='${bw.toFixed(1)}' height='3' rx='1.5' fill='#ffd98a' opacity='.75' filter='url(#d)'/>
       <rect x='${bx(x)}' y='${(brimY - 0.4).toFixed(1)}' width='${bw.toFixed(1)}' height='1' rx='.5' fill='url(#led)'/></g>`; }).join('')}
   </svg>`);
 }
@@ -81,17 +80,15 @@ const STARS = {
 function starsSVG(key) {
   const { SW, SH, list } = STARS[key];
   return squash(`<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='${SW}' height='${SH}' viewBox='0 0 ${SW} ${SH}'>
-    <style>.s{transform-box:fill-box;transform-origin:center;animation:st var(--d) ease-in-out infinite;animation-delay:var(--o)}@keyframes st{0%,100%{transform:scale(.82) rotate(-8deg);opacity:.7}50%{transform:scale(1.08) rotate(8deg);opacity:1}}</style>
-    ${list.map(([x, y, sz, d, o]) => `<image class='s' style='--d:${d}s;--o:${o}s' href='${STAR}' xlink:href='${STAR}' x='${(x * SW - sz / 2).toFixed(1)}' y='${(y * SH - sz / 2).toFixed(1)}' width='${sz}' height='${(sz * 43 / 48).toFixed(1)}'/>`).join('')}
+    ${list.map(([x, y, sz]) => `<image href='${STAR}' xlink:href='${STAR}' x='${(x * SW - sz / 2).toFixed(1)}' y='${(y * SH - sz / 2).toFixed(1)}' width='${sz}' height='${(sz * 43 / 48).toFixed(1)}'/>`).join('')}
   </svg>`);
 }
 
-function bulbSVG(ph) {
+function bulbSVG() {
   return squash(`<svg xmlns='http://www.w3.org/2000/svg' width='294' height='96' viewBox='0 0 294 96' preserveAspectRatio='none'>
     <defs><radialGradient id='g'><stop offset='0' stop-color='#fffbe8' stop-opacity='.95'/><stop offset='.45' stop-color='#ffe7a8' stop-opacity='.4'/><stop offset='1' stop-color='#ffd36b' stop-opacity='0'/></radialGradient>
     <radialGradient id='b' cx='.4' cy='.35'><stop offset='0' stop-color='#fff'/><stop offset='.7' stop-color='#f6f1e6'/><stop offset='1' stop-color='#d9d2c4'/></radialGradient></defs>
-    <style>.h,.c{animation:bl 1.6s steps(1,end) infinite;animation-delay:${ph}s}.c{animation-name:bc}@keyframes bl{0%{opacity:1}50%{opacity:0}}@keyframes bc{0%{opacity:1}50%{opacity:.45}}</style>
-    ${[0, 294].map((x) => `<rect x='${x - 4}' y='36' width='8' height='7' rx='2' fill='#e9e2d4'/><circle class='h' cx='${x}' cy='54' r='30' fill='url(#g)'/><circle class='c' cx='${x}' cy='54' r='11' fill='url(#b)'/>`).join('')}
+    ${[0, 294].map((x) => `<rect x='${x - 4}' y='36' width='8' height='7' rx='2' fill='#e9e2d4'/><circle cx='${x}' cy='54' r='30' fill='url(#g)'/><circle cx='${x}' cy='54' r='11' fill='url(#b)'/>`).join('')}
   </svg>`);
 }
 
@@ -101,8 +98,7 @@ function writeSVGs() {
     'xmas2-hats-mob.svg': hatsSVG(PLATFORM.mobile),
     'xmas2-stars-web.svg': starsSVG('web'),
     'xmas2-stars-mob.svg': starsSVG('mobile'),
-    'xmas2-bulb-a.svg': bulbSVG(0),
-    'xmas2-bulb-b.svg': bulbSVG(-0.8),
+    'xmas2-bulb.svg': bulbSVG(),
   };
   for (const [name, svg] of Object.entries(files)) {
     fs.writeFileSync(path.join(ALT2, name), svg + '\n');
@@ -148,8 +144,8 @@ function buildCSS(key, A2, liveFile) {
   const svgSfx = isMob ? 'mob' : 'web';
   let css = '';
   const add = (s) => { css += s + '\n'; };
-  const mine = ['.logo::before', '.header-bc::after', '.hm-row-bc.has-slider::before', '.hm-row-bc.has-slider::after', '.sectionTitleText::before'];   // animasyonlu kendi katmanlarımız
-  mine.push(...(isMob ? ['.sectionTitleText::after'] : ['.logo::after', '.logo-container::after', '.sectionTitle::before', '.sectionTitle::after']));
+  const mine = ['.hm-row-bc.has-slider::before', '.hm-row-bc.has-slider::after'];   // animasyonlu kendi katmanlarımız
+  if (!isMob) mine.push('.logo::after');
 
   add(`/* ================================================================
    YILBAŞI 2027 — BAŞLANGIÇ (${isMob ? 'MOBİL' : 'WEB'})
@@ -157,26 +153,20 @@ function buildCSS(key, A2, liveFile) {
    Kullanım: custom.css'in İLK satırına @import ile bağlanır (önerilen)
    ya da içeriği custom.css'e yapıştırılır. İki yolda da aynı çalışır.
    Kaldırmak için @import satırını (ya da BAŞLANGIÇ ile BİTİŞ arasını) silmek yeterli.
+   Performans (11.12.2026): yalnızca ${isMob ? 'havai fişek ve sarkan süsler' : '"2027", konfeti ve sarkan süsler'} hareket eder;
+   diğer süsler sabittir (telefonda 26 → 50 FPS).
    ================================================================ */`);
 
   // 1 · Animasyonlar
   add(`
-/* -- 1 · Animasyonlar (peluş oyuncak hareketi: uzun bekleme, yumuşak zıplama, sönümlü sallanma) -- */
-${isMob ? '' : `@keyframes x2Hop { 0%,68%,100% { transform: translate(-50%,-50%) scale(1,1); } 72% { transform: translate(-50%,-50%) scale(1.08,.9); } 78% { transform: translate(-50%,-64%) scale(.94,1.08); } 84% { transform: translate(-50%,-50%) scale(1.06,.93); } 89% { transform: translate(-50%,-50%) scale(.98,1.03); } 94% { transform: translate(-50%,-50%) scale(1.01,.99); } }
-@keyframes x2Bob { 0%,100% { transform: translate(-50%,-50%) translateY(0); } 50% { transform: translate(-50%,-50%) translateY(-2px); } }`}
-@keyframes x2Bungee { 0%,78%,100% { transform: scaleY(1); } 82% { transform: scaleY(1.07); } 86% { transform: scaleY(.96); } 90% { transform: scaleY(1.03); } 94% { transform: scaleY(.99); } }
-@keyframes x2WobbleL { 0%,58%,100% { transform: rotate(0deg); } 64% { transform: rotate(2.2deg); } 70% { transform: rotate(-1.4deg); } 76% { transform: rotate(.8deg); } 82% { transform: rotate(-.35deg); } 88% { transform: rotate(0deg); } }
-@keyframes x2WobbleR { 0%,58%,100% { transform: rotate(0deg); } 64% { transform: rotate(-2.2deg); } 70% { transform: rotate(1.4deg); } 76% { transform: rotate(-.8deg); } 82% { transform: rotate(.35deg); } 88% { transform: rotate(0deg); } }
-@keyframes x2HatBoing { 0%,72%,100% { transform: scale(1,1) rotate(0deg); } 76% { transform: scale(1.07,.88) rotate(0deg); } 81% { transform: scale(.94,1.1) rotate(-5deg); } 86% { transform: scale(1.03,.96) rotate(3deg); } 91% { transform: scale(.99,1.02) rotate(-1.5deg); } 96% { transform: scale(1,1) rotate(.5deg); } }
-@keyframes x2Sprig { 0%,66%,100% { transform: rotate(0deg); } 72% { transform: rotate(-9deg); } 78% { transform: rotate(6deg); } 84% { transform: rotate(-3deg); } 90% { transform: rotate(1deg); } }
-@keyframes x2Ding { 0%,52%,100% { transform: rotate(0deg); } 57% { transform: rotate(16deg); } 63% { transform: rotate(-11deg); } 69% { transform: rotate(7deg); } 75% { transform: rotate(-4deg); } 81% { transform: rotate(2deg); } 87% { transform: rotate(-.8deg); } 93% { transform: rotate(0deg); } }
+/* -- 1 · Animasyonlar: "2027" zıplaması, sarkan süslerin sallanması, köşe süslerinin kaydırınca katman değiştirmesi -- */
+${isMob ? '' : `@keyframes x2Hop { 0%,68%,100% { transform: translate(-50%,-50%) scale(1,1); } 72% { transform: translate(-50%,-50%) scale(1.08,.9); } 78% { transform: translate(-50%,-64%) scale(.94,1.08); } 84% { transform: translate(-50%,-50%) scale(1.06,.93); } 89% { transform: translate(-50%,-50%) scale(.98,1.03); } 94% { transform: translate(-50%,-50%) scale(1.01,.99); } }`}
 @keyframes x2SwingA { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 @keyframes x2SwingB { from { transform: rotate(5deg); } to { transform: rotate(-5deg); } }
 @keyframes x2SwingC { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @keyframes x2CornerZ { from { z-index: 1000; } to { z-index: 20; } }`);
 
   // 2 · Logo
-  const ox = f1(60 / 720 * d.lrw), oyy = f1(d.loy + 103 / 267 * d.lrh);
   add(`
 /* -- 2 · Logo: kadife harfler + kırmızı-beyaz Jester şapkası (orijinal görsel kutusunda, görsel gizlenir) -- */
 img.hdr-logo-bc { object-position: -99999px 0 !important;
@@ -184,12 +174,12 @@ img.hdr-logo-bc { object-position: -99999px 0 !important;
   transform: translateY(${p.lift}px) !important;` : ''} }
 ${isMob ? '.logo { position: relative !important; }' : `/* konumlar .logo-container'a göre — "2027" sahnesi de aynı kutuyu kullanır (bkz. 5) */
 .logo-container { position: relative !important; }`}
-/* Şapka: 5 sn'de bir esneyip zıplar; dönme merkezi kürk bandın ortası */
+/* Şapka (sabit) */
 .logo::before { content: "" !important; position: absolute !important; pointer-events: none !important; z-index: 2 !important; opacity: 1 !important;
   left: ${p.img.x}px !important; top: ${p.img.y}px !important; width: ${p.img.w}px !important; height: ${p.img.h}px !important;
   background: ${U('xmas2-logo-hat.webp')} left center / contain no-repeat !important;${p.lift ? `
   translate: 0 ${p.lift}px;` : ''}
-  transform-origin: ${ox}px ${oyy}px !important; animation: x2HatBoing 5s cubic-bezier(.3,.7,.4,1) 2s infinite !important; }`);
+  animation: none !important; }`);
   if (isMob) {
     const cx = p.img.x + 60 / 720 * d.lrw, cy = p.img.y + d.loy + 57 / 267 * d.lrh, fw = 150, fh = 100;
     add(`/* Kutlama: şapkanın arkasında iki peluş havai fişek (4.5 sn döngü) */
@@ -210,12 +200,11 @@ ${isMob ? '.logo { position: relative !important; }' : `/* konumlar .logo-contai
 
   // 4 · Header altı girland + şapkalar
   add(`
-/* -- 4 · Header altı: fiyonklu çam süsü + birleşim yerlerinde ışıyan Jester şapkaları (6 sn'de bir esner) -- */
+/* -- 4 · Header altı: fiyonklu çam süsü + birleşim yerlerinde ışıyan Jester şapkaları (sabit) -- */
 .header-bc::after { content: '' !important; position: absolute !important; left: 0 !important; right: 0 !important; bottom: -${p.GH - 6}px !important; height: ${d.TH}px !important;
   pointer-events: none !important; z-index: 4 !important; /* header içeriğinin üstünde: şapkalar header'a taşar */
   background: ${U(`xmas2-hats-${svgSfx}.svg`)} 0 0 / ${d.TW}px ${d.TH}px repeat-x, ${U('xmas2-garland.webp')} 0 ${d.HT}px / ${d.GW}px ${p.GH}px repeat-x !important;
-  filter: drop-shadow(0 3px 4px rgba(0,0,0,.5));
-  transform-origin: 50% ${d.HT}px; animation: x2Bungee 6s cubic-bezier(.3,.7,.4,1) 1s infinite !important; }`);
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }`);
 
   // 5 · "2027" sahnesi (yalnızca web)
   if (!isMob) {
@@ -245,29 +234,28 @@ ${isMob ? '.logo { position: relative !important; }' : `/* konumlar .logo-contai
   left: var(--x2-x) !important; top: 60% !important; height: 56px !important;
   width: min(calc(1.5 * var(--x2-w) + 104px), max(0px, calc((100% - 789.5px) * 9999))) !important;
   background: ${U('xmas2-sleigh.webp')} left bottom / auto 44px no-repeat, ${U('xmas2-reindeer.webp')} right bottom / auto 48px no-repeat !important;
-  opacity: 1 !important; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45));
-  animation: x2Bob 2.6s ease-in-out infinite !important; }`);
+  opacity: 1 !important; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }`);
   }
 
   // 6 · Banner köşe süsleri
   const cw = p.cw, hl = Math.round(cw * 603 / 900), off = p.off;
   add(`
 /* -- ${isMob ? 5 : 6} · Banner köşe süsleri (sol ve sağ üst köşe) --
-   Sayfa en üstteyken en üst katmanda; 12px kaydırınca sabit header'ın altına iner (kaydırmaya bağlı animasyonu
+   Sabit (sallanmaz). Sayfa en üstteyken en üst katmanda; 12px kaydırınca sabit header'ın altına iner (kaydırmaya bağlı animasyonu
    desteklemeyen tarayıcıda hep z-index 20'de kalır, görüntü bozulmaz). */
 .hm-row-bc.has-slider { position: relative !important; }
 .hm-row-bc.has-slider::before { content: '' !important; position: absolute !important; pointer-events: none !important; z-index: 20;
   top: ${off.t}px !important; left: ${off.s}px !important; width: ${cw}px !important; height: ${hl}px !important;
   background: ${U('xmas2-corner-l.webp')} left top / contain no-repeat !important;
-  transform-origin: 0 0 !important; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4));
-  animation: x2WobbleL 7s cubic-bezier(.3,.7,.4,1) infinite, x2CornerZ linear both !important;
-  animation-timeline: auto, scroll(root) !important; animation-range: normal, 0px 12px !important; }
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.4));
+  animation: x2CornerZ linear both !important;
+  animation-timeline: scroll(root) !important; animation-range: 0px 12px !important; }
 .hm-row-bc.has-slider::after { content: '' !important; position: absolute !important; pointer-events: none !important; z-index: 20;
   top: ${off.t}px !important; right: ${off.s}px !important; width: ${cw}px !important; height: ${hl}px !important;
   background: ${U('xmas2-corner-r.webp')} right top / contain no-repeat !important;
-  transform-origin: 100% 0 !important; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4));
-  animation: x2WobbleR 7s cubic-bezier(.3,.7,.4,1) 1.4s infinite, x2CornerZ linear both !important;
-  animation-timeline: auto, scroll(root) !important; animation-range: normal, 0px 12px !important; }`);
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.4));
+  animation: x2CornerZ linear both !important;
+  animation-timeline: scroll(root) !important; animation-range: 0px 12px !important; }`);
 
   // 7 · Halatlardan sarkan süsler
   const k = cw / 300;
@@ -307,13 +295,10 @@ ${r.host} { content: '' !important; position: absolute !important; pointer-event
 
   // 8 · Bölüm başlıkları
   add(`
-/* -- ${isMob ? 7 : 8} · Bölüm başlıkları: önde çam dalı, ${isMob ? 'arkada' : 'başlık satırında'} sarkan kadife top + disko topu -- */
+/* -- ${isMob ? 7 : 8} · Bölüm başlıkları (sabit): önde çam dalı, ${isMob ? 'arkada' : 'başlık satırında'} sarkan kadife top + disko topu -- */
 .sectionTitleText::before { content: "" !important; display: inline-block !important;
   width: ${isMob ? 34 : 42}px !important; height: ${isMob ? 22 : 27}px !important; margin: -6px 8px -6px -2px !important; vertical-align: middle !important;
-  background: ${U('xmas2-sprig.webp')} center / contain no-repeat !important;
-  transform-origin: 10% 70%; animation: x2Sprig 5s cubic-bezier(.3,.7,.4,1) infinite; }
-.hm-row-bc:nth-child(even) .sectionTitleText::before { animation-delay: -1.7s; }
-.hm-row-bc:nth-child(3n) .sectionTitleText::before { animation-delay: -3.3s; }`);
+  background: ${U('xmas2-sprig.webp')} center / contain no-repeat !important; }`);
   if (isMob) {
     const ROPE = 'rgba(236,198,118,.9)';
     add(`.sectionTitleText::after { content: "" !important; display: inline-block !important; vertical-align: middle !important;
@@ -323,34 +308,28 @@ ${r.host} { content: '' !important; position: absolute !important; pointer-event
     linear-gradient(${ROPE}, ${ROPE}) 11px 0 / 1px 10px no-repeat,
     ${U('xmas2-orn-disco.webp')} 26px 4px / 20px 18px no-repeat,
     linear-gradient(${ROPE}, ${ROPE}) 36px 0 / 1px 5px no-repeat !important;
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); transform-origin: 50% 0; animation: x2Ding 6s cubic-bezier(.3,.7,.4,1) infinite; }
-.hm-row-bc:nth-child(even) .sectionTitleText::after { animation-delay: -2.4s; }
-.hm-row-bc:nth-child(3n) .sectionTitleText::after { animation-delay: -4.1s; }`);
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }`);
   } else {
     const g = { w: 27, h: 25, t: 7 }, v = { w: 24, h: 22, t: 3 };
     const ROPE = (t) => `linear-gradient(rgba(236,198,118,.9), rgba(236,198,118,.9)) center top / 1px ${t}px no-repeat`;
     const P = ['46%', 'calc(46% + 36px)', '57%', 'calc(57% + 34px)', '38%', 'calc(38% + 38px)'];
     add(`.sectionTitle { position: relative !important; }
 .sectionTitle::before, .sectionTitle::after { content: "" !important; position: absolute !important; top: 0px !important;
-  pointer-events: none !important; z-index: 2 !important; transform-origin: 50% 0;
-  filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); animation: x2Ding 6s cubic-bezier(.3,.7,.4,1) infinite; }
+  pointer-events: none !important; z-index: 2 !important;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
 .sectionTitle::before { left: ${P[0]} !important; width: ${g.w}px !important; height: ${g.t + g.h}px !important;
   background: ${U('xmas2-orn-red.webp')} center bottom / ${g.w}px ${g.h}px no-repeat, ${ROPE(g.t)} !important; }
 .sectionTitle::after { left: ${P[1]} !important; width: ${v.w}px !important; height: ${v.t + v.h}px !important;
-  background: ${U('xmas2-orn-disco.webp')} center bottom / ${v.w}px ${v.h}px no-repeat, ${ROPE(v.t)} !important;
-  animation-delay: .35s; }
-/* süslerin yeri ve ritmi bölümden bölüme değişir */
-.hm-row-bc:nth-child(even) .sectionTitle::before { left: ${P[2]} !important; animation-delay: -2.4s; }
-.hm-row-bc:nth-child(even) .sectionTitle::after { animation-delay: -2.05s; }
-.hm-row-bc:nth-child(3n) .sectionTitle::before { animation-delay: -4.1s; }
-.hm-row-bc:nth-child(3n) .sectionTitle::after { animation-delay: -3.75s; }
+  background: ${U('xmas2-orn-disco.webp')} center bottom / ${v.w}px ${v.h}px no-repeat, ${ROPE(v.t)} !important; }
+/* süslerin yeri bölümden bölüme değişir */
+.hm-row-bc:nth-child(even) .sectionTitle::before { left: ${P[2]} !important; }
 .hm-row-bc:nth-child(even) .sectionTitle::after { left: ${P[3]} !important; }
 .hm-row-bc:nth-child(3n) .sectionTitle::before { left: ${P[5]} !important; }
 .hm-row-bc:nth-child(3n) .sectionTitle::after { left: ${P[4]} !important; }`);
   }
 
   // 9 · Kart girlandları
-  const GB_A = U('xmas2-bulb-a.svg'), GB_B = U('xmas2-bulb-b.svg'), GARL = U('xmas2-garland.webp');
+  const GB = U('xmas2-bulb.svg'), GARL = U('xmas2-garland.webp');
   const cards = [
     // [seçici, pseudo, top, yan boşluk, yükseklik, position ekle?]
     ...(isMob ? [] : [['.product-banner-container-bc.product-banner-without-titles .product-banner-info-bc', '::after', -1, 4, 16, false]]),
@@ -364,9 +343,9 @@ ${r.host} { content: '' !important; position: absolute !important; pointer-event
     ['.casino-live-wins', '::after', -1, 4, 16, true],
   ];
   add(`
-/* -- ${isMob ? 8 : 9} · Kartların üstünde küçük çam süsü + kavislerin birleştiği yerde yanıp sönen beyaz lamba --
+/* -- ${isMob ? 8 : 9} · Kartların üstünde küçük çam süsü + kavislerin birleştiği yerde sabit yanan beyaz lamba --
    Süs tam kavis sayısına yuvarlanır (round): kartın iki ucunda yarım kavis kalmaz.
-   Uçlardaki yarım lambalar padding + content-box ile gizlenir. Yan yana kartlar ters sırayla yanar. */`);
+   Uçlardaki yarım lambalar padding + content-box ile gizlenir. */`);
   const needPos = cards.filter((c) => c[5]).map((c) => c[0]);
   if (needPos.length) add(`${needPos.join(',\n')} { position: relative !important; }`);
   cards.forEach(([sel, ps, top, side, h]) => {
@@ -374,10 +353,9 @@ ${r.host} { content: '' !important; position: absolute !important; pointer-event
     const sh = Math.round((isMob ? 0.85 : 1) * h * 1.55), tw = Math.round(sh * 294 / 96), pad = Math.ceil(sh * 30 / 96) + 1;
     add(`${sel}${ps} { content: "" !important; position: absolute !important; pointer-events: none !important; z-index: 6 !important; box-sizing: border-box !important;
   top: ${top}px !important; left: ${side}px !important; right: ${side}px !important; height: ${sh}px !important; padding: 0 ${pad}px !important;
-  background: ${GB_A} 0 0 / ${tw}px ${sh}px round no-repeat border-box content-box, ${GARL} 0 0 / ${tw}px ${sh}px round no-repeat border-box border-box !important;
+  background: ${GB} 0 0 / ${tw}px ${sh}px round no-repeat border-box content-box, ${GARL} 0 0 / ${tw}px ${sh}px round no-repeat border-box border-box !important;
   -webkit-mask: none; mask: none; filter: drop-shadow(0 2px 2px rgba(10,5,30,.45));
   transform-origin: 50% 0; transition: transform .5s cubic-bezier(.34,1.8,.5,1); }
-${sel}:nth-child(2n)${ps} { background-image: ${GB_B}, ${GARL} !important; }
 ${sel}:hover${ps} { transform: scaleY(1.18); }`);
   });
 
